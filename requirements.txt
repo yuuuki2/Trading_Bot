@@ -1,0 +1,15 @@
+﻿pandas>=1.5.0
+numpy>=1.24.0
+yfinance>=0.2.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+ta>=0.10.0
+alpha-vantage>=2.3.0
+websocket-client>=1.6.0
+schedule>=1.2.0
+plotly>=5.15.0
+dash>=2.15.0`r`nkagglehub[pandas-datasets]>=0.3.0
+
