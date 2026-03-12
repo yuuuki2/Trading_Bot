@@ -25,7 +25,7 @@ Note on eToro: There is no official, stable public trading API for fully automat
 
 An automated trading system with two AI modules (high-risk and low-risk) for trading stocks, ETFs, and other financial instruments.
 
-## 🚀 Features
+##  Features
 
 - **Two AI modules**: High-risk and low-risk trading
 - **Automatic data acquisition**: Historical and real-time data
@@ -34,7 +34,7 @@ An automated trading system with two AI modules (high-risk and low-risk) for tra
 - **Paper trading**: Safe simulation before live trading
 - **Comprehensive logging**: Detailed logging of all activities
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 Trading_AI/
@@ -99,7 +99,7 @@ HIGH_RISK_WEIGHT=0.4                      # High-risk weighting
 LOW_RISK_WEIGHT=0.6                       # Low-risk weighting
 ```
 
-## 🎯 Usage
+##  Usage
 
 ### Start automated trading
 
@@ -121,7 +121,7 @@ python main.py single
 python main.py backtest 2023-01-01 2024-01-01
 ```
 
-## 🧠 AI Modules
+##  AI Modules
 
 ### High-Risk AI Module
 
@@ -163,7 +163,7 @@ Combines both AI modules intelligently:
 - Portfolio constraints
 - Risk management
 
-## 📊 Monitored Assets
+## Monitored Assets
 
 ### Stocks
 - **US**: AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META, NFLX
@@ -183,7 +183,7 @@ Combines both AI modules intelligently:
 - Crude oil, gold
 - Major market indices
 
-## 🔍 Crisis Detection
+## Crisis Detection
 
 The system continuously monitors:
 
@@ -210,7 +210,7 @@ The system continuously monitors:
 - Weight shift toward low-risk
 - Tighter stop-loss levels
 
-## 💼 Portfolio Management
+## Portfolio Management
 
 ### Risk Management
 - Maximum position size: 10% of portfolio
@@ -231,7 +231,7 @@ The system continuously monitors:
 - Commission calculation
 - Order monitoring
 
-## 📈 Data Sources
+## Data Sources
 
 ### Free Sources (Default)
 - **Yahoo Finance**: Historical and real-time data
@@ -246,7 +246,7 @@ The system continuously monitors:
 - Historical data: 1-5 years
 - Crisis events: Predefined and updatable
 
-## 🚨 Risk Management
+## Risk Management
 
 ### Automatic Limits
 - Portfolio diversification
@@ -266,7 +266,7 @@ The system continuously monitors:
 - Performance alerts
 - Risk metrics tracking
 
-## 📝 Logging and Monitoring
+## Logging and Monitoring
 
 ### Log Files
 - `trading_ai_YYYY-MM-DD.log`: All system activities
@@ -279,7 +279,7 @@ The system continuously monitors:
 - Performance metrics
 - System health monitoring
 
-## ⚠️ Important Notes
+## Important Notes
 
 ### Paper Trading vs. Live Trading
 - **Default**: Paper trading (simulation)
@@ -297,7 +297,7 @@ The system continuously monitors:
 - Market risks always exist
 - Diversification reduces, but does not eliminate all risk
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -329,7 +329,7 @@ tail -f logs/trading_ai_$(date +%Y-%m-%d).log
 cat logs/errors_$(date +%Y-%m-%d).log
 ```
 
-## 🔮 Future Extensions
+## Future Extensions
 
 ### Planned Features
 - Real-time dashboard
@@ -347,7 +347,7 @@ cat logs/errors_$(date +%Y-%m-%d).log
 - Advanced backtesting
 - Multi-timeframe analysis
 
-## 📚 Additional Resources
+## Additional Resources
 
 ### Documentation
 - Code comments for details
@@ -360,15 +360,6 @@ cat logs/errors_$(date +%Y-%m-%d).log
 - Risk management
 - Python for finance
 
-### Community
-- GitHub issues for bugs
-- Discussions for features
-- Wiki for extended documentation
 
-## 📄 License
-
-This project is created for educational purposes. See the LICENSE file for details.
-
----
 
 ⚠️ **Disclaimer**: This system is for educational and demonstration purposes only. It is not investment advice. Trading carries substantial risk and can lead to losses. Use at your own responsibility and always start with paper trading.
