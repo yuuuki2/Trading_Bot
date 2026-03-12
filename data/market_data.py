@@ -18,7 +18,7 @@ from alpha_vantage.fundamentaldata import FundamentalData
 
 class MarketDataManager:
     """
-    Verwaltet alle Marktdaten fÃ¼r das Trading System
+    Manages all market data for the trading system
     """
     
     def __init__(self):
@@ -66,7 +66,7 @@ class MarketDataManager:
     
     def _init_database(self):
         """
-        Initialisiert die SQLite Datenbank fÃ¼r historische Daten
+        Initializes the SQLite database for historical data
         """
         os.makedirs(self.data_dir, exist_ok=True)
         
@@ -120,7 +120,7 @@ class MarketDataManager:
     
     def download_historical_data(self, years_back: int = 5):
         """
-        LÃ¤dt historische Daten fÃ¼r alle verfolgten Symbole herunter
+        Downloads historical data for all tracked symbols
         """
         self.logger.info(f"Starting historical data download for {years_back} years")
         
@@ -148,7 +148,7 @@ class MarketDataManager:
     
     def _save_to_database(self, symbol: str, data: pd.DataFrame):
         """
-        Speichert Daten in der SQLite Datenbank
+        Stores data in the SQLite database
         """
         conn = sqlite3.connect(self.db_path)
         
@@ -180,7 +180,7 @@ class MarketDataManager:
     
     def get_historical_data(self, symbol: str, days: int = 252) -> pd.DataFrame:
         """
-        Holt historische Daten fÃ¼r ein Symbol aus der Datenbank
+        Fetches historical data for a symbol from the database
         """
         conn = sqlite3.connect(self.db_path)
         
@@ -204,7 +204,7 @@ class MarketDataManager:
     
     def get_current_data(self) -> Dict:
         """
-        Holt aktuelle Marktdaten fÃ¼r alle verfolgten Symbole
+        Fetches current market data for all tracked symbols
         """
         current_data = {}
         
@@ -239,7 +239,7 @@ class MarketDataManager:
     
     def update_data(self):
         """
-        Aktualisiert alle Daten (wird regelmÃ¤ÃŸig aufgerufen)
+        Updates all data (called periodically)
         """
         self.logger.info("Updating market data...")
         
@@ -297,7 +297,7 @@ class MarketDataManager:
 
     def add_crisis_event(self, event_name: str, start_date: str, end_date: str = None, severity: float = 1.0, description: str = ""):
         """
-        FÃ¼gt ein Krisenereignis zur Datenbank hinzu
+        Adds a crisis event to the database
         """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -314,7 +314,7 @@ class MarketDataManager:
     
     def get_crisis_events(self, start_date: str = None, end_date: str = None) -> pd.DataFrame:
         """
-        Holt Krisenereignisse aus der Datenbank
+        Fetches crisis events from the database
         """
         conn = sqlite3.connect(self.db_path)
         
@@ -332,7 +332,7 @@ class MarketDataManager:
     
     def initialize_crisis_data(self):
         """
-        Initialisiert historische Krisendaten
+        Initializes historical crisis data
         """
         crisis_events = [
             ("COVID-19 Pandemic", "2020-02-20", "2020-06-30", 3.0, "Global pandemic causing market crash"),
@@ -379,4 +379,6 @@ if __name__ == "__main__":
     manager = MarketDataManager()
     manager.initialize_crisis_data()
     manager.download_historical_data(years_back=2)  # Download 2 years of data for testing
+
+
 

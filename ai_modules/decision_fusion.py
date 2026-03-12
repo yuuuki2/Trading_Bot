@@ -1,4 +1,4 @@
-"""
+﻿"""
 Decision Fusion Engine - Combines recommendations from both AI modules
 Implements intelligent fusion of high-risk and low-risk trading signals
 """
@@ -13,7 +13,7 @@ import os
 
 class DecisionFusion:
     """
-    Fusioniert Entscheidungen von beiden AI-Modulen zu finalen Trading-Signalen
+    Fuses decisions from both AI modules into final trading signals
     """
     
     def __init__(self):
@@ -42,7 +42,7 @@ class DecisionFusion:
     def fuse_decisions(self, high_risk_signals: List[Dict], 
                       low_risk_signals: List[Dict], crisis_level: float = 0.0) -> List[Dict]:
         """
-        Hauptfunktion zur Fusion der beiden AI-Module
+        Main function to fuse both AI modules
         """
         try:
             self.logger.info(f"Fusing {len(high_risk_signals)} high-risk and {len(low_risk_signals)} low-risk signals")
@@ -72,7 +72,7 @@ class DecisionFusion:
     
     def _adjust_weights_for_crisis(self, crisis_level: float) -> Dict[str, float]:
         """
-        Passt die Gewichtung basierend auf der Krisensituation an
+        Adjusts weights based on crisis conditions
         """
         # During crisis, increase low-risk weight
         crisis_adjustment = crisis_level * 0.3  # Max 30% adjustment
@@ -88,7 +88,7 @@ class DecisionFusion:
     def _combine_signals(self, high_risk_signals: List[Dict], 
                         low_risk_signals: List[Dict], weights: Dict) -> List[Dict]:
         """
-        Kombiniert Signale von beiden Modulen
+        Combines signals from both modules
         """
         combined_signals = []
         processed_symbols = set()
@@ -115,7 +115,7 @@ class DecisionFusion:
     def _fuse_single_symbol(self, symbol: str, hr_signal: Dict, 
                            lr_signal: Dict, weights: Dict) -> Dict:
         """
-        Fusioniert Signale für ein einzelnes Symbol
+        Fuses signals for a single symbol
         """
         # Both modules have signals
         if hr_signal and lr_signal:
@@ -134,7 +134,7 @@ class DecisionFusion:
     def _fuse_conflicting_signals(self, symbol: str, hr_signal: Dict, 
                                  lr_signal: Dict, weights: Dict) -> Dict:
         """
-        Fusioniert widersprüchliche Signale von beiden Modulen
+        Fuses conflicting signals from both modules
         """
         # Check if actions agree
         if hr_signal['action'] == lr_signal['action']:
@@ -182,7 +182,7 @@ class DecisionFusion:
     def _resolve_conflicting_actions(self, symbol: str, hr_signal: Dict, 
                                    lr_signal: Dict, weights: Dict) -> Dict:
         """
-        Löst widersprüchliche Aktionen auf
+        Resolves conflicting actions
         """
         # Calculate weighted confidence for each action
         hr_weighted_confidence = hr_signal['confidence'] * weights['high_risk']
@@ -227,7 +227,7 @@ class DecisionFusion:
     
     def _process_single_module_signal(self, signal: Dict, weight: float) -> Dict:
         """
-        Verarbeitet Signal von nur einem Modul
+        Processes a signal from a single module
         """
         # Adjust confidence based on module weight
         adjusted_confidence = signal['confidence'] * weight
@@ -250,7 +250,7 @@ class DecisionFusion:
     
     def _apply_portfolio_constraints(self, signals: List[Dict], crisis_level: float) -> List[Dict]:
         """
-        Wendet Portfolio-Beschränkungen an
+        Applies portfolio constraints
         """
         # Adjust max risk based on crisis
         max_risk = self.max_portfolio_risk * (1.0 - crisis_level * 0.5)
@@ -285,7 +285,7 @@ class DecisionFusion:
     
     def _prioritize_signals(self, signals: List[Dict]) -> List[Dict]:
         """
-        Priorisiert Signale basierend auf verschiedenen Faktoren
+        Prioritizes signals based on multiple factors
         """
         def calculate_priority_score(signal):
             base_score = signal['confidence']
@@ -314,7 +314,7 @@ class DecisionFusion:
     
     def _apply_final_filters(self, signals: List[Dict]) -> List[Dict]:
         """
-        Wendet finale Filter an
+        Applies final filters
         """
         filtered_signals = []
         
@@ -349,7 +349,7 @@ class DecisionFusion:
     def analyze_fusion_performance(self, historical_signals: List[Dict], 
                                  actual_returns: Dict) -> Dict:
         """
-        Analysiert die Performance der Fusion-Entscheidungen
+        Analyzes fusion decision performance
         """
         performance_metrics = {
             'total_signals': len(historical_signals),
@@ -384,7 +384,7 @@ class DecisionFusion:
     
     def get_fusion_statistics(self) -> Dict:
         """
-        Gibt aktuelle Fusion-Statistiken zurück
+        Returns current fusion statistics
         """
         return {
             'high_risk_weight': self.high_risk_weight,
@@ -401,3 +401,4 @@ if __name__ == "__main__":
     fusion = DecisionFusion()
     print("Decision Fusion Engine created successfully")
     print(f"Fusion statistics: {fusion.get_fusion_statistics()}")
+

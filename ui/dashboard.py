@@ -67,7 +67,7 @@ app.layout = html.Div(
         html.Div(
             style={"display": "flex", "gap": "12px", "alignItems": "center", "marginBottom": "16px"},
             children=[
-                html.Button("Adaptive Cycle Starten", id="run-cycle", n_clicks=0),
+                html.Button("Run Adaptive Cycle", id="run-cycle", n_clicks=0),
                 dcc.Dropdown(
                     id="mode",
                     options=[
@@ -78,10 +78,10 @@ app.layout = html.Div(
                     clearable=False,
                     style={"width": "180px"},
                 ),
-                html.Div(id="status", children="Bereit"),
+                html.Div(id="status", children="Ready"),
             ],
         ),
-        html.H3("Aktuelle KI-Entscheidungen"),
+        html.H3("Current AI Decisions"),
         dash_table.DataTable(
             id="decisions-table",
             columns=[
@@ -100,7 +100,7 @@ app.layout = html.Div(
         ),
         html.H3("Portfolio"),
         html.Div(id="portfolio-metrics"),
-        html.H3("Letzte Ausfuehrungen"),
+        html.H3("Latest Executions"),
         dash_table.DataTable(
             id="executions-table",
             columns=[
@@ -147,10 +147,12 @@ def run_cycle(n_clicks, mode):
         ]
     )
 
-    status = f"Cycle beendet um {datetime.now().strftime('%H:%M:%S')} | Decisions: {len(decisions)}"
+    status = f"Cycle finished at {datetime.now().strftime('%H:%M:%S')} | Decisions: {len(decisions)}"
     return decisions, portfolio_panel, _read_last_execution_rows(), status
 
 
 if __name__ == "__main__":
     app.run(debug=False, host="127.0.0.1", port=8050)
+
+
 

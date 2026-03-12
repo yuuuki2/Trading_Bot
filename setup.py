@@ -1,4 +1,4 @@
-"""
+﻿"""
 Setup Script for Trading AI System
 Installs dependencies and initializes the system
 """
@@ -6,187 +6,164 @@ Installs dependencies and initializes the system
 import os
 import sys
 import subprocess
-import sqlite3
-from datetime import datetime
 
 
 def install_requirements():
-    """Installiert alle erforderlichen Python-Pakete"""
+    """Installs all required Python packages."""
     print("Installing required packages...")
-    
+
     try:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
-        print("✓ All packages installed successfully")
+        print("[OK] All packages installed successfully")
         return True
     except subprocess.CalledProcessError as e:
-        print(f"✗ Error installing packages: {e}")
+        print(f"[ERROR] Error installing packages: {e}")
         return False
 
 
 def create_directories():
-    """Erstellt alle erforderlichen Verzeichnisse"""
+    """Creates all required project directories."""
     print("Creating directories...")
-    
-    directories = [
-        'data',
-        'logs', 
-        'ai_modules',
-        'trading',
-        'utils'
-    ]
-    
+
+    directories = ["data", "logs", "ai_modules", "trading", "utils", "ui"]
+
     for directory in directories:
         os.makedirs(directory, exist_ok=True)
-        print(f"✓ Created {directory}/")
-    
+        print(f"[OK] Created {directory}/")
+
     return True
 
 
 def initialize_databases():
-    """Initialisiert alle Datenbanken"""
+    """Initializes project databases."""
     print("Initializing databases...")
-    
+
     try:
-        # Initialize market data database
         from data.market_data import MarketDataManager
+        from trading.portfolio_manager import PortfolioManager
+
         data_manager = MarketDataManager()
         data_manager.initialize_crisis_data()
-        print("✓ Market data database initialized")
-        
-        # Initialize portfolio database
-        from trading.portfolio_manager import PortfolioManager
-        portfolio_manager = PortfolioManager()
-        print("✓ Portfolio database initialized")
-        
+        print("[OK] Market data database initialized")
+
+        PortfolioManager()
+        print("[OK] Portfolio database initialized")
+
         return True
     except Exception as e:
-        print(f"✗ Error initializing databases: {e}")
+        print(f"[ERROR] Error initializing databases: {e}")
         return False
 
 
 def download_initial_data():
-    """Lädt initiale Marktdaten herunter"""
+    """Downloads initial market history for faster first run."""
     print("Downloading initial market data (this may take a few minutes)...")
-    
+
     try:
         from data.market_data import MarketDataManager
+
         data_manager = MarketDataManager()
-        
-        # Download 1 year of data for faster setup
         data_manager.download_historical_data(years_back=1)
-        print("✓ Initial market data downloaded")
-        
+        print("[OK] Initial market data downloaded")
         return True
     except Exception as e:
-        print(f"✗ Error downloading data: {e}")
-        print("You can run this manually later with: python -c \"from data.market_data import MarketDataManager; MarketDataManager().download_historical_data()\"")
+        print(f"[ERROR] Error downloading data: {e}")
+        print(
+            "You can run this manually later with: "
+            "python -c \"from data.market_data import MarketDataManager; "
+            "MarketDataManager().download_historical_data()\""
+        )
         return False
 
 
 def setup_configuration():
-    """Überprüft und setzt Konfiguration"""
+    """Validates local configuration."""
     print("Setting up configuration...")
-    
-    env_file = '.env'
-    
+
+    env_file = ".env"
+
     if not os.path.exists(env_file):
-        print(f"✗ {env_file} not found!")
-        print("Please copy the .env file and configure your settings")
+        print(f"[ERROR] {env_file} not found")
+        print("Please copy .env.example to .env and adjust your settings")
         return False
-    
-    # Check if API keys are set
-    with open(env_file, 'r') as f:
+
+    with open(env_file, "r", encoding="utf-8") as f:
         content = f.read()
-        
-    if 'your_api_key_here' in content:
-        print("⚠ Warning: API keys not configured in .env file")
-        print("The system will work with limited functionality using only free data sources")
-    
-    print("✓ Configuration checked")
+
+    if "your_alpaca_api_key" in content or "your_news_api_key_here" in content:
+        print("[WARN] API keys seem to be unconfigured in .env")
+
+    print("[OK] Configuration checked")
     return True
 
 
 def run_tests():
-    """Führt grundlegende Tests aus"""
-    print("Running basic tests...")
-    
+    """Runs basic sanity checks for core modules."""
+    print("Running basic checks...")
+
     try:
-        # Test data manager
         from data.market_data import MarketDataManager
-        data_manager = MarketDataManager()
-        current_data = data_manager.get_current_data()
-        
-        if current_data:
-            print(f"✓ Data manager working - fetched {len(current_data)} symbols")
-        else:
-            print("⚠ Data manager returned no data - check internet connection")
-        
-        # Test AI modules
         from ai_modules.high_risk_ai import HighRiskAI
         from ai_modules.low_risk_ai import LowRiskAI
-        
-        high_risk_ai = HighRiskAI()
-        low_risk_ai = LowRiskAI()
-        print("✓ AI modules initialized")
-        
-        # Test portfolio manager
         from trading.portfolio_manager import PortfolioManager
+        from utils.crisis_detector import CrisisDetector
+
+        data_manager = MarketDataManager()
+        current_data = data_manager.get_current_data()
+        if current_data:
+            print(f"[OK] Data manager works - fetched {len(current_data)} symbols")
+        else:
+            print("[WARN] Data manager returned no data (check internet connection)")
+
+        HighRiskAI()
+        LowRiskAI()
+        print("[OK] AI modules initialized")
+
         portfolio_manager = PortfolioManager()
         summary = portfolio_manager.get_portfolio_summary()
-        print(f"✓ Portfolio manager working - balance: {summary.get('total_value', 0)}")
-        
-        # Test crisis detector
-        from utils.crisis_detector import CrisisDetector
+        print(f"[OK] Portfolio manager works - balance: {summary.get('total_value', 0)}")
+
         crisis_detector = CrisisDetector()
         crisis_level = crisis_detector.detect_crisis()
-        print(f"✓ Crisis detector working - current level: {crisis_level:.3f}")
-        
+        print(f"[OK] Crisis detector works - current level: {crisis_level:.3f}")
+
         return True
-        
     except Exception as e:
-        print(f"✗ Error in tests: {e}")
+        print(f"[ERROR] Error in checks: {e}")
         return False
 
 
 def main():
-    """Hauptfunktion für Setup"""
+    """Main setup entry point."""
     print("=== Trading AI System Setup ===\n")
-    
+
     steps = [
         ("Installing requirements", install_requirements),
         ("Creating directories", create_directories),
         ("Setting up configuration", setup_configuration),
         ("Initializing databases", initialize_databases),
         ("Downloading initial data", download_initial_data),
-        ("Running tests", run_tests)
+        ("Running checks", run_tests),
     ]
-    
+
     failed_steps = []
-    
     for step_name, step_func in steps:
         print(f"\n{step_name}...")
         if not step_func():
             failed_steps.append(step_name)
-    
+
     print("\n=== Setup Complete ===")
-    
+
     if failed_steps:
-        print(f"\n⚠ Some steps failed: {', '.join(failed_steps)}")
-        print("You may need to run these manually or check the error messages above.")
+        print(f"\n[WARN] Some steps failed: {', '.join(failed_steps)}")
+        print("You may need to run these manually or inspect the errors above.")
     else:
-        print("\n✓ All setup steps completed successfully!")
-    
+        print("\n[OK] All setup steps completed successfully")
+
     print("\nNext steps:")
-    print("1. Configure your API keys in .env file (optional)")
-    print("2. Run the system: python main.py")
-    print("3. For backtesting: python main.py backtest 2023-01-01 2024-01-01")
-    print("4. For single cycle: python main.py single")
-    
-    print("\nDocumentation:")
-    print("- Check README.md for detailed usage instructions")
-    print("- Logs will be saved in logs/ directory")
-    print("- Portfolio data is stored in data/portfolio.db")
-    print("- Market data is stored in data/market_data.db")
+    print("1. Configure API keys in .env")
+    print("2. Run adaptive cycle: py main.py adaptive")
+    print("3. Start UI: py ui/dashboard.py")
 
 
 if __name__ == "__main__":

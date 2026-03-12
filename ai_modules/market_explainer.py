@@ -25,7 +25,7 @@ class MarketExplainer:
     def explain(self, frame: pd.DataFrame, news_score: float = 0.0) -> MarketExplanation:
         if frame.empty or len(frame) < 80:
             return MarketExplanation(
-                summary="Zu wenig Daten fuer eine belastbare Ursachenanalyse.",
+                summary="Not enough data for a reliable causal analysis.",
                 top_drivers={},
             )
 
@@ -42,7 +42,7 @@ class MarketExplainer:
         train = df.dropna(subset=features + ["target"])
         if len(train) < 50:
             return MarketExplanation(
-                summary="Nicht genügend aufbereitete Daten für ein Modell.",
+                summary="Not enough prepared data for a robust model.",
                 top_drivers={},
             )
 
@@ -54,6 +54,7 @@ class MarketExplainer:
         top = dict(sorted(importance.items(), key=lambda kv: kv[1], reverse=True)[:3])
 
         parts = [f"{k}: {v:.2f}" for k, v in top.items()]
-        summary = "Wahrscheinliche Kurstreiber: " + ", ".join(parts)
+        summary = "Likely market drivers: " + ", ".join(parts)
         return MarketExplanation(summary=summary, top_drivers=top)
+
 

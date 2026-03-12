@@ -1,4 +1,4 @@
-"""
+﻿"""
 Low Risk AI Module - Conservative Trading Strategy
 Implements value investing, dividend focus, and risk-minimized approaches
 """
@@ -15,8 +15,8 @@ from datetime import datetime, timedelta
 
 class LowRiskAI:
     """
-    Risikoarmes AI-Modul für konservatives Trading
-    Fokus auf langfristige Stabilität und Kapitalerhaltung
+    Low-risk AI module for conservative trading
+    Focus on long-term stability and capital preservation
     """
     
     def __init__(self):
@@ -58,7 +58,7 @@ class LowRiskAI:
     
     def calculate_fundamental_indicators(self, symbol: str, market_data: Dict) -> Dict:
         """
-        Berechnet fundamentale Kennzahlen für die Bewertung
+        Calculates fundamental metrics for evaluation
         """
         indicators = {}
         
@@ -85,7 +85,7 @@ class LowRiskAI:
     def calculate_quality_score(self, symbol: str, fundamental_data: Dict, 
                                technical_data: pd.DataFrame) -> float:
         """
-        Berechnet einen Qualitätsscore für konservative Investments
+        Calculates a quality score for conservative investments
         """
         score = 0.0
         
@@ -155,7 +155,7 @@ class LowRiskAI:
     
     def identify_safe_investments(self, market_data: Dict) -> List[str]:
         """
-        Identifiziert sichere Investments basierend auf konservativen Kriterien
+        Identifies safer investments based on conservative criteria
         """
         safe_investments = []
         
@@ -178,7 +178,7 @@ class LowRiskAI:
     
     def calculate_value_metrics(self, data: pd.DataFrame) -> Dict:
         """
-        Berechnet Value-Investment Metriken
+        Calculates value-investing metrics
         """
         metrics = {}
         
@@ -212,7 +212,7 @@ class LowRiskAI:
     
     def _calculate_max_drawdown(self, prices: pd.Series) -> float:
         """
-        Berechnet den maximalen Drawdown
+        Calculates maximum drawdown
         """
         if len(prices) < 2:
             return 0.0
@@ -223,7 +223,7 @@ class LowRiskAI:
     
     def assess_entry_timing(self, data: pd.DataFrame, fundamentals: Dict) -> Dict:
         """
-        Bewertet den optimalen Einstiegszeitpunkt
+        Assesses entry timing
         """
         timing = {'score': 0.0, 'signals': []}
         
@@ -269,7 +269,7 @@ class LowRiskAI:
     
     def generate_signals(self, market_data: Dict, crisis_level: float = 0.0) -> List[Dict]:
         """
-        Generiert konservative Trading-Signale
+        Generates conservative trading signals
         """
         signals = []
         
@@ -329,7 +329,7 @@ class LowRiskAI:
                                     value_metrics: Dict, timing: Dict,
                                     crisis_adjustment: float) -> Dict:
         """
-        Generiert ein konservatives Trading-Signal
+        Generates a conservative trading signal
         """
         # Minimum thresholds for conservative trading
         min_quality_score = 0.6 * crisis_adjustment
@@ -381,7 +381,7 @@ class LowRiskAI:
     
     def evaluate_hold_decisions(self, current_positions: List[Dict]) -> List[Dict]:
         """
-        Bewertet bestehende Positionen für Hold/Sell Entscheidungen
+        Evaluates current positions for hold/sell decisions
         """
         hold_signals = []
         
@@ -430,7 +430,7 @@ class LowRiskAI:
     
     def train_model(self, training_data: pd.DataFrame):
         """
-        Trainiert das ML-Modell mit historischen Daten
+        Trains the ML model with historical data
         """
         try:
             # TODO: Implement ML model training for conservative strategies
@@ -445,4 +445,6 @@ if __name__ == "__main__":
     # Test the low-risk AI module
     ai = LowRiskAI()
     print("Low Risk AI Module created successfully")
+
+
 

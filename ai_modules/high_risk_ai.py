@@ -1,4 +1,4 @@
-"""
+﻿"""
 High Risk AI Module - Aggressive Trading Strategy
 Implements momentum trading, technical analysis, and high-volatility opportunities
 """
@@ -15,8 +15,8 @@ from datetime import datetime, timedelta
 
 class HighRiskAI:
     """
-    Risikoreiches AI-Modul für aggressives Trading
-    Fokus auf kurzfristige Gewinne und hohe Volatilität
+    High-risk AI module for aggressive trading
+    Focus on short-term gains and high volatility
     """
     
     def __init__(self):
@@ -40,7 +40,7 @@ class HighRiskAI:
     
     def calculate_technical_indicators(self, data: pd.DataFrame) -> pd.DataFrame:
         """
-        Berechnet technische Indikatoren für die Analyse
+        Calculates technical indicators for analysis
         """
         df = data.copy()
         
@@ -83,7 +83,7 @@ class HighRiskAI:
     
     def identify_high_volatility_stocks(self, market_data: Dict) -> List[str]:
         """
-        Identifiziert Aktien mit hoher Volatilität für aggressive Trades
+        Identifies high-volatility stocks for aggressive trades
         """
         high_vol_stocks = []
         
@@ -100,7 +100,7 @@ class HighRiskAI:
     
     def detect_breakout_patterns(self, data: pd.DataFrame) -> Dict:
         """
-        Erkennt Breakout-Muster für aggressive Einstiege
+        Detects breakout patterns for aggressive entries
         """
         signals = {}
         
@@ -144,7 +144,7 @@ class HighRiskAI:
     
     def calculate_momentum_score(self, data: pd.DataFrame) -> float:
         """
-        Berechnet einen Momentum-Score für die Aktie
+        Calculates a momentum score for the symbol
         """
         if len(data) < 20:
             return 0.0
@@ -178,7 +178,7 @@ class HighRiskAI:
     
     def generate_signals(self, market_data: Dict, crisis_level: float = 0.0) -> List[Dict]:
         """
-        Generiert Trading-Signale basierend auf der aktuellen Marktlage
+        Generates trading signals based on current market conditions
         """
         signals = []
         
@@ -233,7 +233,7 @@ class HighRiskAI:
                                 breakout_signals: Dict, momentum_score: float,
                                 crisis_multiplier: float) -> Dict:
         """
-        Generiert ein spezifisches Trading-Signal für ein Symbol
+        Generates a specific trading signal for one symbol
         """
         if len(data) < 20:
             return None
@@ -314,7 +314,7 @@ class HighRiskAI:
     
     def train_model(self, training_data: pd.DataFrame):
         """
-        Trainiert das ML-Modell mit historischen Daten
+        Trains the ML model with historical data
         """
         try:
             # TODO: Implement ML model training
@@ -329,3 +329,5 @@ if __name__ == "__main__":
     # Test the high-risk AI module
     ai = HighRiskAI()
     print("High Risk AI Module created successfully")
+
+

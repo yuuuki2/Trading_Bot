@@ -25,7 +25,7 @@ class OrderType(Enum):
 
 
 class ExecutionEngine:
-    """Fuehrt Trading-Orders aus (Paper oder Live via Broker API)."""
+    """Executes trading orders (paper or live via broker API)."""
 
     def __init__(self):
         self.logger = logging.getLogger(__name__)
@@ -296,4 +296,6 @@ class ExecutionEngine:
             "fill_rate": len(filled) / len(orders),
             "total_volume": sum(o.get("total_value", 0) for o in filled),
         }
+
+
 

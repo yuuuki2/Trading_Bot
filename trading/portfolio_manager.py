@@ -1,4 +1,4 @@
-"""
+﻿"""
 Portfolio Manager - Handles portfolio tracking, position sizing, and risk management
 Manages the trading portfolio and tracks performance metrics
 """
@@ -15,7 +15,7 @@ import json
 
 class PortfolioManager:
     """
-    Verwaltet das Trading-Portfolio mit Risikomanagement und Performance-Tracking
+    Manages the trading portfolio with risk management and performance tracking
     """
     
     def __init__(self):
@@ -43,7 +43,7 @@ class PortfolioManager:
     
     def _init_database(self):
         """
-        Initialisiert die Portfolio-Datenbank
+        Initializes the portfolio database
         """
         os.makedirs(self.data_dir, exist_ok=True)
         
@@ -125,7 +125,7 @@ class PortfolioManager:
     
     def _init_portfolio(self):
         """
-        Initialisiert das Portfolio mit Startkapital
+        Initializes the portfolio with starting capital
         """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -150,7 +150,7 @@ class PortfolioManager:
     
     def get_portfolio_summary(self) -> Dict:
         """
-        Gibt eine Zusammenfassung des aktuellen Portfolios zurück
+        Returns a summary of the current portfolio
         """
         conn = sqlite3.connect(self.db_path)
         
@@ -199,7 +199,7 @@ class PortfolioManager:
     
     def calculate_position_size(self, signal: Dict, current_portfolio: Dict) -> float:
         """
-        Berechnet die optimale Positionsgröße basierend auf Risikomanagement
+        Calculates optimal position size based on risk management
         """
         # Base position size from signal
         base_position_size = signal.get('position_size', 0.05)
@@ -231,7 +231,7 @@ class PortfolioManager:
     
     def execute_trade(self, signal: Dict) -> bool:
         """
-        Führt einen Trade aus und aktualisiert das Portfolio
+        Executes a trade and updates the portfolio
         """
         try:
             symbol = signal['symbol']
@@ -254,7 +254,7 @@ class PortfolioManager:
     
     def _execute_buy_order(self, signal: Dict, portfolio: Dict) -> bool:
         """
-        Führt eine Kauforder aus
+        Executes a buy order
         """
         symbol = signal['symbol']
         price = signal['price']
@@ -319,7 +319,7 @@ class PortfolioManager:
     
     def _execute_sell_order(self, signal: Dict, portfolio: Dict) -> bool:
         """
-        Führt eine Verkaufsorder aus
+        Executes a sell order
         """
         symbol = signal['symbol']
         price = signal['price']
@@ -374,7 +374,7 @@ class PortfolioManager:
     
     def update_portfolio(self):
         """
-        Aktualisiert das Portfolio mit aktuellen Marktpreisen
+        Updates the portfolio using current market prices
         """
         try:
             # Get current positions
@@ -426,7 +426,7 @@ class PortfolioManager:
     
     def _update_portfolio_summary(self, conn, market_data: Dict, total_position_value: float = 0):
         """
-        Aktualisiert die Portfolio-Zusammenfassung
+        Updates portfolio summary
         """
         # Get latest summary
         cursor = conn.cursor()
@@ -461,7 +461,7 @@ class PortfolioManager:
     
     def get_performance_metrics(self) -> Dict:
         """
-        Berechnet und gibt Performance-Metriken zurück
+        Calculates and returns performance metrics
         """
         conn = sqlite3.connect(self.db_path)
         
@@ -525,7 +525,7 @@ class PortfolioManager:
     
     def _calculate_max_drawdown(self, values: pd.Series) -> float:
         """
-        Berechnet den maximalen Drawdown
+        Calculates maximum drawdown
         """
         if len(values) < 2:
             return 0.0
@@ -536,7 +536,7 @@ class PortfolioManager:
     
     def get_risk_metrics(self) -> Dict:
         """
-        Berechnet aktuelle Risiko-Metriken
+        Calculates current risk metrics
         """
         portfolio = self.get_portfolio_summary()
         
@@ -575,3 +575,4 @@ if __name__ == "__main__":
     
     risk = pm.get_risk_metrics()
     print(f"Risk metrics: {risk}")
+

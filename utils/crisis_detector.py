@@ -1,4 +1,4 @@
-"""
+﻿"""
 Crisis Detector - Detects market downturns and economic indicators
 Analyzes economic data to adjust trading strategies during crisis periods
 """
@@ -14,7 +14,7 @@ import requests
 
 class CrisisDetector:
     """
-    Erkennt Wirtschaftskrisen und Markteinbrüche zur Anpassung der Trading-Strategien
+    Detects economic crises and market downturns to adapt trading strategies
     """
     
     def __init__(self):
@@ -50,8 +50,8 @@ class CrisisDetector:
     
     def detect_crisis(self) -> float:
         """
-        Hauptfunktion zur Krisenerkennung
-        Gibt einen Krisenlevel zwischen 0.0 (keine Krise) und 1.0 (schwere Krise) zurück
+        Main crisis detection function
+        Returns a crisis level between 0.0 (no crisis) and 1.0 (severe crisis).
         """
         try:
             crisis_level = 0.0
@@ -89,7 +89,7 @@ class CrisisDetector:
     
     def _analyze_market_indicators(self) -> float:
         """
-        Analysiert Marktindikatoren für Krisensignale
+        Analyzes market indicators for crisis signals
         """
         crisis_level = 0.0
         
@@ -139,7 +139,7 @@ class CrisisDetector:
     
     def _analyze_volatility_patterns(self) -> float:
         """
-        Analysiert Volatilitätsmuster
+        Analysiert Volatilitatsmuster
         """
         crisis_level = 0.0
         
@@ -259,7 +259,7 @@ class CrisisDetector:
     
     def _check_crisis_patterns(self) -> float:
         """
-        Überprüft historische Krisenmuster
+        œberpruft historische Krisenmuster
         """
         crisis_level = 0.0
         
@@ -294,7 +294,7 @@ class CrisisDetector:
     
     def get_crisis_details(self) -> Dict:
         """
-        Gibt detaillierte Kriseinformationen zurück
+        Returns detailed crisis information.
         """
         try:
             details = {
@@ -385,7 +385,7 @@ class CrisisDetector:
     
     def get_crisis_adjusted_weights(self) -> Dict[str, float]:
         """
-        Gibt an Krise angepasste Gewichtungen für AI-Module zurück
+        Returns crisis-adjusted weights for AI modules.
         """
         crisis_level = self.detect_crisis()
         
@@ -420,3 +420,6 @@ if __name__ == "__main__":
     
     weights = detector.get_crisis_adjusted_weights()
     print(f"Crisis-adjusted weights: {weights}")
+
+
+

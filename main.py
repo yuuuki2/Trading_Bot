@@ -1,6 +1,6 @@
 ﻿"""
 Trading AI System - Main Application
-Automatisiertes Trading-System mit zwei AI-Modulen (risikoreich und risikoarm)
+Automated trading system with two AI modules (high-risk and low-risk)
 """
 
 import os
@@ -29,7 +29,7 @@ from utils.crisis_detector import CrisisDetector
 
 
 class TradingAISystem:
-    """Hauptklasse fuer das Trading AI System."""
+    """Main class for the Trading AI system."""
 
     def __init__(self):
         load_dotenv()
@@ -194,3 +194,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
